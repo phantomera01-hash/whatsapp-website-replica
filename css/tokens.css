@@ -1,0 +1,67 @@
+/* ==========================================================================
+   WhatsApp replica — Design tokens
+   Recreated from scratch. Brand colors are standard public brand values.
+   ========================================================================== */
+
+:root {
+  /* Brand greens */
+  --wa-green: #25d366;          /* primary accent / CTA */
+  --wa-green-dark: #1da851;     /* hover state for green CTA */
+  --wa-teal: #00a884;           /* teal accent */
+  --wa-teal-deep: #075e54;      /* deep green-teal */
+  --wa-ink: #111b21;            /* near-black text / footer */
+  --wa-ink-soft: #3b4a54;       /* secondary text */
+  --wa-ink-faint: #8696a0;      /* muted text */
+
+  /* Surfaces */
+  --surface-cream: #fcf5eb;     /* hero / light warm background */
+  --surface-paper: #ffffff;
+  --surface-tint: #f0f2f5;      /* light gray */
+  --surface-mist: #e7fce3;      /* pale green tint */
+  --surface-dark: #111b21;      /* dark section / footer */
+  --surface-dark-2: #1f2c34;
+
+  /* Type */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --text-1: #111b21;
+  --text-2: #3b4a54;
+  --text-3: #8696a0;
+  --text-on-dark: #f7f7f7;
+  --text-on-dark-2: #aebac1;
+
+  /* Shape */
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-card-sm: 16px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-pad: 24px;
+
+  /* Header */
+  --header-h: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+
+  /* Shadows */
+  --shadow-card: 0 12px 40px rgba(17, 27, 33, 0.10);
+  --shadow-pop: 0 8px 28px rgba(17, 27, 33, 0.16);
+}

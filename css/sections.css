@@ -1,0 +1,702 @@
+/* ==========================================================================
+   Sections v2 — faithful to reference: photo hero, interstitial band,
+   privacy intro, video-call phone, blog carousel, ghost text
+   ========================================================================== */
+
+/* ---------- Hero: full-bleed photo card ---------- */
+
+.hero-photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  min-height: min(88vh, 780px);
+  display: flex;
+  background: #20302a;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.hero-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    78deg,
+    rgba(10, 18, 14, 0.55) 0%,
+    rgba(10, 18, 14, 0.28) 38%,
+    rgba(10, 18, 14, 0.05) 62%,
+    rgba(10, 18, 14, 0.12) 100%
+  );
+}
+
+.hero-photo-copy {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding: clamp(32px, 5vw, 72px);
+  max-width: 640px;
+  color: #fff;
+}
+
+.hero-photo-copy .display {
+  color: #fff;
+  margin-bottom: var(--space-4);
+}
+
+.hero-photo-copy .lead {
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 38ch;
+  margin-bottom: var(--space-4);
+}
+
+.hero-photo-copy .hero-fineprint {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* floating white chat bubbles (hero) */
+.hero-bubbles {
+  position: absolute;
+  z-index: 2;
+  top: 12%;
+  right: clamp(24px, 6vw, 96px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.chat-bubble-w {
+  background: #fff;
+  color: var(--wa-ink);
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  position: relative;
+  max-width: 260px;
+  animation: floaty 6s ease-in-out infinite;
+}
+
+.chat-bubble-w .meta {
+  display: block;
+  text-align: right;
+  font-size: 0.72rem;
+  color: var(--text-3);
+  margin-top: 4px;
+}
+
+.chat-bubble-w .meta .ticks {
+  color: #53bdeb;
+  font-weight: 700;
+}
+
+.chat-bubble-w--out {
+  background: var(--wa-green);
+}
+
+.chat-bubble-w--out .meta {
+  color: rgba(17, 27, 33, 0.6);
+}
+
+.chat-bubble-w:nth-child(2) {
+  animation-delay: 1.8s;
+}
+
+.chat-bubble-w .react {
+  position: absolute;
+  left: -14px;
+  bottom: -12px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* frosted sign-up card (hero) */
+.signup-card {
+  position: absolute;
+  z-index: 3;
+  right: clamp(24px, 6vw, 96px);
+  bottom: clamp(24px, 5vw, 64px);
+  width: 320px;
+  background: rgba(20, 32, 28, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  padding: 28px;
+  color: #fff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.signup-card h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.signup-card p {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 18px;
+}
+
+.phone-field {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.country-code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.country-code svg {
+  width: 14px;
+  height: 14px;
+}
+
+.phone-field input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--dur-fast);
+}
+
+.phone-field input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.phone-field input:focus {
+  border-color: var(--wa-green);
+}
+
+.signup-card .btn {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.signup-login {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+
+.signup-login a {
+  color: var(--wa-green);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.signup-login a svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Web-call banner ---------- */
+
+.webcall-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.webcall-visual {
+  flex: 1 1 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 220px;
+}
+
+.browser-mock {
+  width: min(340px, 80%);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transform: rotate(-3deg);
+}
+
+.browser-bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--surface-tint);
+}
+
+.browser-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d0d7dc;
+}
+
+.call-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 12px;
+}
+
+.call-tile {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.webcall-copy {
+  flex: 1 1 340px;
+}
+
+.webcall-copy .h2 {
+  margin-bottom: var(--space-4);
+}
+
+.webcall-copy .body {
+  margin-bottom: var(--space-5);
+  font-size: 1.08rem;
+}
+
+.try-link {
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--wa-green);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap var(--dur-fast) var(--ease-out);
+}
+
+.try-link:hover {
+  gap: 10px;
+}
+
+.try-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Interstitial avatar band ---------- */
+
+.avatar-band {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-16);
+  background: var(--surface-cream);
+}
+
+.avatar-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.3rem;
+  box-shadow: 0 10px 24px rgba(17, 27, 33, 0.18);
+  flex-shrink: 0;
+}
+
+.mini-bubble {
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgba(17, 27, 33, 0.12);
+  white-space: nowrap;
+}
+
+.mini-bubble .meta {
+  font-size: 0.68rem;
+  color: var(--text-3);
+  margin-left: 6px;
+}
+
+/* ---------- Privacy intro (centered) ---------- */
+
+.privacy-intro {
+  text-align: center;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.privacy-intro .h2 {
+  margin-bottom: var(--space-10);
+}
+
+.video-phone-wrap {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.video-call-screen {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #123b33, #0b1f1b);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #fff;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.video-call-screen .vc-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00a884, #25d366);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 700;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+}
+
+.video-call-screen strong {
+  font-size: 1.05rem;
+}
+
+.video-call-screen .enc-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #aebac1;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.video-call-screen .enc-label svg {
+  width: 14px;
+  height: 14px;
+  color: var(--wa-green);
+}
+
+.video-call-screen .timer {
+  font-size: 0.9rem;
+  color: #aebac1;
+  font-variant-numeric: tabular-nums;
+}
+
+.vc-controls {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.vc-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast);
+}
+
+.vc-btn:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.vc-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.vc-btn--end {
+  background: #ea0038;
+}
+
+.vc-btn--end:hover {
+  background: #c20030;
+}
+
+.hello-bubble {
+  position: absolute;
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--wa-ink);
+  box-shadow: var(--shadow-pop);
+  animation: floaty 6s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+/* ---------- Encryption section extras ---------- */
+
+.ghost-band {
+  position: absolute;
+  inset: auto 0 8% 0;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.16;
+  user-select: none;
+}
+
+.ghost-band span {
+  display: inline-block;
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--wa-green);
+  padding-right: 48px;
+  animation: ghost-scroll 28s linear infinite;
+}
+
+@keyframes ghost-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.two-tone {
+  color: #fff;
+}
+
+.two-tone em {
+  font-style: normal;
+  color: var(--wa-green);
+}
+
+/* ---------- Blog carousel ---------- */
+
+.blog-band {
+  background: #d9f2c7;
+  border-radius: 32px;
+  padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 72px);
+  overflow: hidden;
+}
+
+.blog-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: var(--space-10);
+}
+
+.blog-head .h2 {
+  margin-bottom: var(--space-3);
+}
+
+.blog-head .lead {
+  max-width: 46ch;
+}
+
+.blog-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.blog-arrow {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--wa-ink);
+  display: grid;
+  place-items: center;
+  color: var(--wa-ink);
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast), opacity var(--dur-fast), transform var(--dur-fast);
+}
+
+.blog-arrow:hover:not(:disabled) {
+  background: var(--wa-ink);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.blog-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.blog-arrow svg {
+  width: 22px;
+  height: 22px;
+}
+
+.blog-arrow--prev svg {
+  transform: rotate(180deg);
+}
+
+.blog-counter {
+  font-size: 0.9rem;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  min-width: 76px;
+  text-align: center;
+}
+
+.blog-track-wrap {
+  overflow: hidden;
+  margin-inline: calc(-1 * clamp(24px, 5vw, 72px));
+  padding-inline: clamp(24px, 5vw, 72px);
+}
+
+.blog-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.blog-card {
+  flex: 0 0 min(400px, 82vw);
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 36px;
+  box-shadow: 0 10px 30px rgba(17, 27, 33, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(17, 27, 33, 0.14);
+}
+
+.blog-card .blog-glyph {
+  width: 40px;
+  height: 40px;
+}
+
+.blog-card h3 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.blog-card p {
+  color: var(--text-2);
+  font-size: 0.98rem;
+  flex: 1;
+}
+
+.blog-card .btn {
+  align-self: flex-start;
+}
+
+/* ---------- Footer brand: white wordmark ---------- */
+
+.site-footer .brand-name {
+  color: #fff;
+}
+
+.site-footer .footer-dl {
+  margin-top: var(--space-5);
+}
+
+/* ---------- Responsive adjustments for new sections ---------- */
+
+@media (max-width: 1024px) {
+  .hero-bubbles {
+    display: none;
+  }
+  .signup-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 420px;
+    margin: 24px auto 0;
+  }
+  .hero-photo-card {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .hero-photo-copy {
+    padding: 40px 28px 8px;
+  }
+  .avatar-float {
+    position: static;
+  }
+  .avatar-band .avatar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+  }
+  .blog-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-photo-card {
+    border-radius: 24px;
+  }
+  .blog-band {
+    border-radius: 24px;
+  }
+  .mini-header-actions .btn--login {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost-band span {
+    animation: none;
+  }
+}
